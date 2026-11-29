@@ -520,39 +520,147 @@ tbody tr:hover {
   min-height: 100vh;
   display: grid;
   place-items: center;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(8, 127, 140, 0.12), transparent 30%),
+    linear-gradient(135deg, #f8fbfc 0%, #eef5f7 100%);
+  padding: 32px;
+}
+.auth-shell {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.9fr) minmax(430px, 1.1fr);
+  width: min(1060px, 100%);
+  min-height: 680px;
+  overflow: hidden;
+  border: 1px solid #d9e5e9;
+  border-radius: 22px;
   background: #fff;
-  border-top: 6px solid var(--accent);
-  padding: 40px 24px;
+  box-shadow: 0 24px 70px rgba(22, 50, 79, 0.14);
+}
+.auth-intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 52px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(155deg, #102f49 0%, #164762 52%, #087f8c 120%);
+}
+.auth-intro::after {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  right: -190px;
+  bottom: -180px;
+  border: 52px solid rgba(164, 235, 228, 0.12);
+  border-radius: 50%;
+}
+.auth-intro-brand {
+  width: 260px;
+  margin-bottom: 58px;
+  filter: brightness(0) invert(1);
+}
+.auth-kicker,
+.auth-eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase;
+}
+.auth-kicker { color: #a4ebe4; }
+.auth-intro h1 {
+  max-width: 420px;
+  margin: 14px 0 18px;
+  color: #fff;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.08;
+}
+.auth-intro > p {
+  max-width: 420px;
+  margin: 0;
+  color: #d8e7ed;
+  font-size: 16px;
+}
+.auth-benefits {
+  display: grid;
+  gap: 16px;
+  margin-top: 42px;
+}
+.auth-benefits div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #effafa;
+  font-size: 14px;
+}
+.auth-benefits lucide-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(164, 235, 228, 0.3);
+  border-radius: 10px;
+  color: #a4ebe4;
 }
 .auth-panel {
-  max-width: 460px;
-  width: 100%;
-  background: white;
-  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(540px, 100%);
+  margin: auto;
+  padding: 48px 54px;
 }
-.auth-panel .brand {
-  width: 290px;
-  max-width: 100%;
-  padding: 0;
-  margin: 36px 0;
+.auth-panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 42px;
+  color: var(--muted);
+  font-size: 12px;
 }
-.auth-panel h1 {
-  font-size: 36px;
+.auth-panel .language-switch { width: max-content; }
+.auth-mobile-brand { display: none; }
+.auth-eyebrow { color: var(--accent); }
+.auth-panel h2 {
+  margin: 9px 0 8px;
+  font-size: 32px;
+  line-height: 1.2;
+}
+.auth-subtitle {
+  margin: 0;
+  color: var(--muted);
 }
 .auth-panel form {
   display: grid;
-  margin-top: 25px;
-  gap: 5px;
+  margin-top: 28px;
+  gap: 8px;
 }
-.auth-panel .language-switch {
-  width: max-content;
-  margin-left: auto;
+.auth-submit { width: 100%; min-height: 50px; margin-top: 2px; }
+.auth-panel .mat-mdc-icon-button { color: var(--muted); }
+.auth-panel .mat-mdc-icon-button:hover { color: var(--accent); }
+.auth-panel .error {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: #fdebec;
+  font-size: 13px;
 }
 .auth-foot {
   text-align: center;
   color: var(--muted);
   font-size: 14px;
   margin-top: 20px;
+}
+.auth-foot a { font-weight: 700; }
+@media (max-width: 900px) {
+  .login-page { padding: 20px; }
+  .auth-shell { grid-template-columns: 1fr; width: min(580px, 100%); min-height: 0; }
+  .auth-intro { display: none; }
+  .auth-panel { padding: 38px 42px; }
+  .auth-panel-top { margin-bottom: 26px; }
+  .auth-mobile-brand { display: block; width: 230px; margin-bottom: 30px; }
 }
 .account-button {
   display: flex;
@@ -720,7 +828,7 @@ tbody tr:hover {
     grid-column: auto;
   }
   .auth-panel {
-    padding: 24px;
+    padding: 30px 24px;
   }
   .source-row {
     padding: 16px;
@@ -793,4 +901,11 @@ button lucide-icon,
   .metric-label lucide-icon { padding: 6px; }
   .metrics { gap: 10px; }
   .auth-panel h1 { font-size: 28px; }
+  .login-page { padding: 0; background: #fff; }
+  .auth-shell { min-height: 100vh; border: 0; border-radius: 0; box-shadow: none; }
+  .auth-panel { justify-content: flex-start; padding-top: 24px; }
+  .auth-panel h2 { font-size: 27px; }
+  .auth-panel-top { margin-bottom: 20px; }
+  .auth-panel-top > span { display: none; }
+  .auth-mobile-brand { width: 190px; margin-bottom: 28px; }
 }

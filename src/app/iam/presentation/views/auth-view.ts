@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from "@angular/core";
+import { Component, inject, ChangeDetectionStrategy, signal } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { BaseForm } from "../../../shared/presentation/components/base-form";
@@ -7,26 +7,39 @@ import { UI_IMPORTS } from "../../../shared/presentation/ui-imports";
 import { AccountType } from "../../domain/model/user.entity";
 import { IamStore } from "../../application/iam.store";
 
-/**
- * @description Authentication view component handling both Sign-In and Sign-Up flows.
- * Uses reactive forms and interacts directly with the IAM Store.
- *
- * @author Gonzalo Samuel Quintanilla Pozo
- */
 @Component({
   imports: [...UI_IMPORTS, ReactiveFormsModule, RouterLink, LanguageSwitcher],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="login-page">
-      <section class="auth-panel">
-        <app-language-switcher />
+      <div class="auth-shell">
+        <aside class="auth-intro">
+          <div class="auth-intro-brand">
+            <span class="brand-logo"><img src="assets/fleetproof-logo.png" alt="FleetProof" /></span>
+          </div>
+          <span class="auth-kicker">{{ "auth.platformLabel" | translate }}</span>
+          <h1>{{ (register ? "auth.registrationHero" : "auth.signInHero") | translate }}</h1>
+          <p>{{ (register ? "auth.registrationCopy" : "auth.signInCopy") | translate }}</p>
+          <div class="auth-benefits">
+            <div><lucide-icon name="shield-check" /><span>{{ "auth.benefitRisk" | translate }}</span></div>
+            <div><lucide-icon name="activity" /><span>{{ "auth.benefitTelemetry" | translate }}</span></div>
+            <div><lucide-icon name="clipboard-check" /><span>{{ "auth.benefitCases" | translate }}</span></div>
+          </div>
+        </aside>
 
-        <div class="brand">
-          <span class="brand-logo"><img src="assets/fleetproof-logo.png" alt="FleetProof" /></span>
-        </div>
+        <section class="auth-panel">
+          <div class="auth-panel-top">
+            <span>{{ "auth.secureAccess" | translate }}</span>
+            <app-language-switcher />
+          </div>
 
-        <h1>{{ (register ? "auth.newAccount" : "auth.signIn") | translate }}</h1>
-        <p class="muted">{{ "auth.welcome" | translate }}</p>
+          <div class="auth-mobile-brand">
+            <span class="brand-logo"><img src="assets/fleetproof-logo.png" alt="FleetProof" /></span>
+          </div>
+
+          <span class="auth-eyebrow">{{ (register ? "auth.createWorkspace" : "auth.welcomeBack") | translate }}</span>
+          <h2>{{ pageTitleKey() | translate }}</h2>
+          <p class="auth-subtitle">{{ (register ? "auth.registrationSubtitle" : "auth.welcome") | translate }}</p>
 
         <form [formGroup]="form" (ngSubmit)="submit()">
           @if (register) {
@@ -45,11 +58,11 @@ import { IamStore } from "../../application/iam.store";
               <mat-error>{{ "common.required" | translate }}</mat-error>
             </mat-form-field>
             @if (form.controls.accountType.value === "company") {
-            <mat-form-field appearance="outline">
-              <mat-label>{{ "common.organization" | translate }}</mat-label>
-              <input matInput formControlName="organization" autocomplete="organization" />
-              <mat-error>{{ "common.required" | translate }}</mat-error>
-            </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>{{ "common.organization" | translate }}</mat-label>
+                <input matInput formControlName="organization" autocomplete="organization" />
+                <mat-error>{{ "common.required" | translate }}</mat-error>
+              </mat-form-field>
             }
           }
 
@@ -64,9 +77,19 @@ import { IamStore } from "../../application/iam.store";
             <input
               matInput
               formControlName="password"
-              type="password"
+              [type]="passwordVisible() ? 'text' : 'password'"
               [attr.autocomplete]="register ? 'new-password' : 'current-password'"
             />
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              (click)="passwordVisible.update(value => !value)"
+              [attr.aria-label]="(passwordVisible() ? 'auth.hidePassword' : 'auth.showPassword') | translate"
+              [title]="(passwordVisible() ? 'auth.hidePassword' : 'auth.showPassword') | translate"
+            >
+              <lucide-icon [name]="passwordVisible() ? 'eye-off' : 'eye'" size="19" />
+            </button>
             <mat-error>{{ "auth.passwordRule" | translate }}</mat-error>
           </mat-form-field>
 
@@ -74,19 +97,19 @@ import { IamStore } from "../../application/iam.store";
             <p class="error" role="alert">{{ store.error()! | translate }}</p>
           }
 
-          <button mat-flat-button type="submit" [disabled]="store.busy()">
+          <button class="auth-submit" mat-flat-button type="submit" [disabled]="store.busy()">
             {{ (store.busy() ? "common.loading" : register ? "auth.signUp" : "auth.signIn") | translate }}
           </button>
         </form>
 
-        <p class="auth-foot">
-          {{ (register ? "auth.hasAccount" : "auth.noAccount") | translate }}
-          <a [routerLink]="register ? '/sign-in' : '/sign-up'">
-            {{ (register ? "auth.signIn" : "auth.signUp") | translate }}
-          </a>
-        </p>
-
-      </section>
+          <p class="auth-foot">
+            {{ (register ? "auth.hasAccount" : "auth.noAccount") | translate }}
+            <a [routerLink]="register ? '/sign-in' : '/sign-up'">
+              {{ (register ? "auth.signIn" : "auth.signUp") | translate }}
+            </a>
+          </p>
+        </section>
+      </div>
     </div>
   `,
 })
@@ -96,14 +119,9 @@ export class AuthView extends BaseForm {
   private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
 
-  /**
-   * @description Determines if the current view is for registration based on route data.
-   */
   readonly register = !!this.route.snapshot.data["register"];
+  readonly passwordVisible = signal(false);
 
-  /**
-   * @description Reactive form configuration with dynamic validation rules.
-   */
   readonly form = this.fb.nonNullable.group({
     name: [
       "",
@@ -117,10 +135,13 @@ export class AuthView extends BaseForm {
     password: ["", [Validators.required, Validators.minLength(8)]],
   });
 
-  /**
-   * @description Submits the form, authenticates or registers the user, and handles redirection.
-   * @returns {Promise<void>}
-   */
+  pageTitleKey(): string {
+    if (!this.register) return "auth.signIn";
+    return this.form.controls.accountType.value === "company"
+      ? "auth.companyRegistration"
+      : "auth.personalRegistration";
+  }
+
   setAccountType(type: AccountType): void {
     const organization = this.form.controls.organization;
     organization.setValidators(type === "company" ? [Validators.required, Validators.pattern(/\S/)] : []);
