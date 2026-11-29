@@ -51,14 +51,15 @@
     "subscription": "Subscription",
     "main": "Main navigation",
     "workspace": "Workspace",
-    "dashboard": "Dashboard",
-    "fleet": "Fleet",
-    "reports": "Reports",
-    "monitoring": "Monitoring",
+    "dashboard": "Home",
+    "fleet": "Fleets",
+    "reports": "Vehicle checks",
+    "monitoring": "Scheduled reviews",
     "alerts": "Alerts",
-    "cases": "Resolution cases",
+    "cases": "Incidents",
     "profile": "My profile",
-    "telemetry": "IoT telemetry"
+    "telemetry": "Live IoT",
+    "vehicleManagement": "Vehicle management"
   },
   "risk": {
     "low": "Low",
@@ -219,7 +220,7 @@
     "already": "This vehicle already has a monitoring record."
   },
   "alerts": {
-    "subtitle": "Review documentary changes and query failures",
+    "subtitle": "Review events that need your attention and see what triggered them.",
     "acknowledge": "Mark reviewed",
     "open": "Pending",
     "reviewed": "Reviewed",
@@ -261,8 +262,17 @@
     "viewTelemetry": "View telemetry",
     "history": "Reading history",
     "readings": "readings",
-    "time": "Time"
-    ,"simulator": "Mobile IoT simulator",
+    "time": "Time",
+    "allowedRange": "Allowed range",
+    "maximum": "Configured maximum",
+    "minimum": "Configured minimum",
+    "risks": {
+      "TEMPERATURE_OUT_OF_RANGE": "Temperature outside the allowed range",
+      "LOW_BATTERY": "Battery below the configured minimum",
+      "OVERSPEED": "Speed above the configured maximum",
+      "HARSH_MOVEMENT": "Harsh movement detected"
+    },
+    "simulator": "Mobile IoT simulator",
     "simulatorSubtitle": "Use phone sensors and transmit measurements to the real backend.",
     "openSimulator": "Open simulator",
     "startSensors": "Enable sensors",
@@ -275,8 +285,8 @@
   },
   "cases": {
     "history": "Resolution history",
-    "subtitle": "Assign responsible people and document finding resolution",
-    "create": "Create case",
+    "subtitle": "Handle alerts step by step and keep a record of every action.",
+    "create": "Create incident",
     "title": "Reason",
     "due": "Due date",
     "open": "Open",
@@ -297,6 +307,35 @@
     "registerAction": "Record action",
     "noActivities": "No activities have been recorded yet.",
     "closedMessage": "The incident is closed and retains its full history.",
+    "suggestedStep": "Suggested next step",
+    "iotTitles": {
+      "temperature": "Review temperature outside the configured range",
+      "battery": "Review low vehicle battery voltage",
+      "speed": "Review overspeed event",
+      "movement": "Review harsh vehicle movement"
+    },
+    "actionHelp": {
+      "ASSIGN": "Choose who will be responsible for handling this incident.",
+      "CONTACT_DRIVER": "Record the attempt to contact the driver.",
+      "DRIVER_RESPONDED": "Save the driver's explanation or confirmation.",
+      "DRIVER_NO_RESPONSE": "Record that the driver could not be reached.",
+      "ESCALATE": "Transfer the incident to a supervisor or another responsible person.",
+      "REQUEST_ASSISTANCE": "Record the technical or operational assistance requested.",
+      "RECORD_SOLUTION": "Describe what was done to correct the problem.",
+      "RESOLVE": "Confirm that the critical condition has been handled.",
+      "CLOSE": "Finish the incident after reviewing the solution."
+    },
+    "actionPlaceholder": {
+      "ASSIGN": "Example: The review was assigned to the shift operator.",
+      "CONTACT_DRIVER": "Example: The driver was called to confirm the vehicle status.",
+      "DRIVER_RESPONDED": "Example: The driver confirmed that the vehicle was stopped.",
+      "DRIVER_NO_RESPONSE": "Example: The driver did not answer after two attempts.",
+      "ESCALATE": "Example: The incident was transferred to the operations supervisor.",
+      "REQUEST_ASSISTANCE": "Example: Mechanical assistance was requested at the vehicle location.",
+      "RECORD_SOLUTION": "Example: The technician inspected the system and stabilized the temperature.",
+      "RESOLVE": "Example: The indicator returned to its allowed range and was verified.",
+      "CLOSE": "Example: The solution was reviewed and the incident was closed."
+    },
     "actions": {
       "CREATED": "Incident created",
       "ASSIGN": "Assign responsible person",

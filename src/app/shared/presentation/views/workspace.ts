@@ -60,7 +60,7 @@ import { IamStore } from "../../../iam/application/iam.store";
         <span class="topbar-context"
           >{{ "nav.workspace" | translate }}
           <lucide-icon name="chevron-right" size="15" />
-          {{ "common.documentary" | translate }}</span
+          {{ "nav.vehicleManagement" | translate }}</span
         >
         <app-language-switcher />
         <a class="account-button" routerLink="/profile"

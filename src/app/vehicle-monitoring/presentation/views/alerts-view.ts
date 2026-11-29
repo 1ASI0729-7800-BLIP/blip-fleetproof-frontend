@@ -55,11 +55,10 @@ import { TelemetryApi, TelemetryReadingData } from "../../../vehicle-telemetry/i
             <p>{{ a.messageKey | translate }}</p>
             @if (telemetryFor(a.id); as reading) {
               <div class="telemetry-detail">
-                <span>{{ reading.risks.join(" · ").replaceAll("_", " ") }}</span>
-                <span>{{ "telemetry.temperature" | translate }}: <b>{{ reading.engineTemperatureCelsius }} °C</b> ({{ reading.minimumTemperatureThreshold }}–{{ reading.maximumTemperatureThreshold }})</span>
-                <span>{{ "telemetry.speed" | translate }}: <b>{{ reading.gpsSpeedKph }} km/h</b> (max {{ reading.maximumSpeedThreshold }})</span>
-                <span>{{ "telemetry.battery" | translate }}: <b>{{ reading.vehicleBatteryVoltage }} V</b> (min {{ reading.minimumBatteryThreshold }})</span>
-                <span>{{ "telemetry.critical" | translate }}</span>
+                <div class="telemetry-risk"><lucide-icon name="alert-triangle" size="17" /><strong>{{ riskLabel(reading.risks[0]) | translate }}</strong></div>
+                <div><small>{{ "telemetry.temperature" | translate }}</small><b>{{ reading.engineTemperatureCelsius }} °C</b><span>{{ "telemetry.allowedRange" | translate }}: {{ reading.minimumTemperatureThreshold }}–{{ reading.maximumTemperatureThreshold }} °C</span></div>
+                <div><small>{{ "telemetry.speed" | translate }}</small><b>{{ reading.gpsSpeedKph }} km/h</b><span>{{ "telemetry.maximum" | translate }}: {{ reading.maximumSpeedThreshold }} km/h</span></div>
+                <div><small>{{ "telemetry.battery" | translate }}</small><b>{{ reading.vehicleBatteryVoltage }} V</b><span>{{ "telemetry.minimum" | translate }}: {{ reading.minimumBatteryThreshold }} V</span></div>
               </div>
             }
             <p>{{ language.date(a.createdAt) }}</p>
@@ -89,6 +88,13 @@ import { TelemetryApi, TelemetryReadingData } from "../../../vehicle-telemetry/i
         </div>
       }
     </section>`,
+  styles: [`
+    .telemetry-detail { display:grid; grid-template-columns:1.25fr repeat(3,1fr); gap:.65rem; margin:.75rem 0; }
+    .telemetry-detail>div { display:flex; flex-direction:column; gap:.2rem; min-width:0; padding:.7rem .8rem; border:1px solid #dce6ec; border-radius:.65rem; background:#f7fafb; }
+    .telemetry-detail small,.telemetry-detail span { color:#52677b; font-size:.72rem; }.telemetry-detail b { color:#16324f; }
+    .telemetry-detail .telemetry-risk { flex-direction:row; align-items:center; background:#fdebec; border-color:#efc8cc; color:#a02d35; }.telemetry-risk b { color:#a02d35; }
+    @media(max-width:900px){.telemetry-detail{grid-template-columns:1fr 1fr}} @media(max-width:560px){.telemetry-detail{grid-template-columns:1fr}}
+  `],
 })
 export class AlertsView {
   readonly store = inject(AlertStore);
@@ -115,5 +121,8 @@ export class AlertsView {
   }
   telemetryFor(alertId: number): TelemetryReadingData | undefined {
     return this.telemetry().find((reading) => reading.alertId === alertId);
+  }
+  riskLabel(risk: string | undefined): string {
+    return risk ? `telemetry.risks.${risk}` : "telemetry.critical";
   }
 }
