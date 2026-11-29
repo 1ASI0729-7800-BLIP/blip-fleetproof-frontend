@@ -1,6 +1,6 @@
 import { ApplicationConfig, provideZoneChangeDetection } from "@angular/core";
 import { provideRouter } from "@angular/router";
-import { provideHttpClient, withXhr } from "@angular/common/http";
+import { provideHttpClient, withInterceptors, withXhr } from "@angular/common/http";
 import { provideTranslateService } from "@ngx-translate/core";
 import { provideTranslateHttpLoader } from "@ngx-translate/http-loader";
 import {
@@ -42,10 +42,11 @@ import {
   LucidePlay,
 } from "@lucide/angular";
 import { routes } from "./app.routes";
+import { authInterceptor } from "./iam/infrastructure/auth.interceptor";
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideHttpClient(withXhr()),
+    provideHttpClient(withXhr(), withInterceptors([authInterceptor])),
     provideRouter(routes),
     provideTranslateService({
       loader: provideTranslateHttpLoader({ prefix: "/i18n/", suffix: ".json" }),

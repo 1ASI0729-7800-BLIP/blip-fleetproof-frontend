@@ -6,6 +6,20 @@ import { BaseApi } from "../../shared/infrastructure/base-api";
 import { Credentials, Registration, User } from "../domain/model/user.entity";
 import { UserAssembler, UserResource } from "./user-assembler";
 
+export interface AuthenticationResult {
+  user: User;
+  accessToken: string;
+  tokenType: "Bearer";
+  expiresIn: number;
+}
+
+interface AuthenticationResource {
+  user: UserResource;
+  accessToken: string;
+  tokenType: "Bearer";
+  expiresIn: number;
+}
+
 /**
  * @description API service for Identity and Access Management (IAM).
  * Handles HTTP requests for authentication, registration, and user management.
@@ -24,15 +38,18 @@ export class IamApi extends BaseApi {
    * @param {Credentials} credentials
    * @returns {Promise<User | null>}
    */
-  async signIn(credentials: Credentials): Promise<User | null> {
+  async signIn(credentials: Credentials): Promise<AuthenticationResult | null> {
     try {
-      const user = await firstValueFrom(
-        this.http.post<UserResource>(`${this.url}/sign-in`, {
+      const authentication = await firstValueFrom(
+        this.http.post<AuthenticationResource>(`${this.url}/sign-in`, {
           email: credentials.email.trim().toLowerCase(),
-          passwordHash: await this.hash(credentials.password),
+          password: credentials.password,
         }),
       );
-      return this.assembler.toEntityFromResource(user);
+      return {
+        ...authentication,
+        user: this.assembler.toEntityFromResource(authentication.user),
+      };
     } catch {
       return null;
     }
@@ -42,19 +59,22 @@ export class IamApi extends BaseApi {
    * @param {Registration} data
    * @returns {Promise<User>}
    */
-  async register(data: Registration): Promise<User> {
+  async register(data: Registration): Promise<AuthenticationResult> {
     const email = data.email.trim().toLowerCase();
     try {
-      const resource = await firstValueFrom(
-        this.http.post<UserResource>(this.url, {
+      const authentication = await firstValueFrom(
+        this.http.post<AuthenticationResource>(this.url, {
           name: data.name.trim(),
           email,
           organization: data.accountType === "company" ? data.organization.trim() : "",
           accountType: data.accountType,
-          passwordHash: await this.hash(data.password),
+          password: data.password,
         }),
       );
-      return this.assembler.toEntityFromResource(resource);
+      return {
+        ...authentication,
+        user: this.assembler.toEntityFromResource(authentication.user),
+      };
     } catch (error: unknown) {
       if (typeof error === "object" && error !== null && "status" in error && error.status === 409)
         throw new Error("auth.emailTaken");
@@ -76,13 +96,4 @@ export class IamApi extends BaseApi {
     return this.assembler.toEntityFromResource(result);
   }
 
-  private async hash(password: string): Promise<string> {
-    const buffer = await crypto.subtle.digest(
-      "SHA-256",
-      new TextEncoder().encode(password),
-    );
-    return Array.from(new Uint8Array(buffer))
-      .map((b) => b.toString(16).padStart(2, "0"))
-      .join("");
-  }
 }
