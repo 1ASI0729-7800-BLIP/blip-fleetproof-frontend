@@ -49,7 +49,7 @@ import { CaseWorkflowDialog } from "../components/case-workflow-dialog";
       @for (c of filtered(); track c.id) {
         <div class="source-row">
           <div style="flex:1">
-            <h3>{{ c.title }}</h3>
+            <h3>{{ caseTitle(c.title) | translate }}</h3>
             <p>
               {{ plate(c.vehicleId) }} · {{ "common.responsible" | translate }}:
               {{ c.responsible }}
@@ -61,7 +61,7 @@ import { CaseWorkflowDialog } from "../components/case-workflow-dialog";
               <p>{{ "common.evidence" | translate }}: {{ c.evidence }}</p>
             }
             @if (c.notes) {
-              <p>{{ c.notes }}</p>
+              <p>{{ caseNote(c.notes) }}</p>
             }
             <span [class]="'badge status-' + c.status">{{
               "cases." + c.status | translate
@@ -120,6 +120,22 @@ export class CasesView {
       document.documentElement.lang === "en" ? "en-US" : "es-PE",
       { dateStyle: "medium", timeZone: "UTC" },
     ).format(new Date(value + "T00:00:00Z"));
+  }
+  caseTitle(value: string): string {
+    if (value === "Investigate temperature outside configured range") return "cases.iotTitles.temperature";
+    if (value === "Inspect low vehicle battery") return "cases.iotTitles.battery";
+    if (value === "Review overspeed incident") return "cases.iotTitles.speed";
+    if (value === "Review harsh vehicle movement") return "cases.iotTitles.movement";
+    return value;
+  }
+  caseNote(value: string): string {
+    if (document.documentElement.lang === "en") return value;
+    return value
+      .replace("Generated automatically from telemetry:", "Generado automáticamente por telemetría:")
+      .replaceAll("TEMPERATURE_OUT_OF_RANGE", "temperatura fuera del rango")
+      .replaceAll("LOW_BATTERY", "batería baja")
+      .replaceAll("OVERSPEED", "exceso de velocidad")
+      .replaceAll("HARSH_MOVEMENT", "movimiento brusco");
   }
   open(item?: ResolutionCase): void {
     this.dialog.open(CaseDialog, {

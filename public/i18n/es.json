@@ -51,14 +51,15 @@
     "subscription": "Suscripción",
     "main": "Navegación principal",
     "workspace": "Espacio de trabajo",
-    "dashboard": "Dashboard",
-    "fleet": "Flota",
-    "reports": "Reportes",
-    "monitoring": "Monitoreo",
+    "dashboard": "Inicio",
+    "fleet": "Flotas",
+    "reports": "Consultas vehiculares",
+    "monitoring": "Revisiones periódicas",
     "alerts": "Alertas",
-    "cases": "Casos de resolución",
+    "cases": "Incidencias",
     "profile": "Mi perfil",
-    "telemetry": "Telemetría IoT"
+    "telemetry": "IoT en vivo",
+    "vehicleManagement": "Gestión vehicular"
   },
   "risk": {
     "low": "Bajo",
@@ -219,7 +220,7 @@
     "already": "Este vehículo ya tiene un registro de monitoreo."
   },
   "alerts": {
-    "subtitle": "Revisa cambios documentarios y fallos de consulta",
+    "subtitle": "Revisa los eventos que necesitan tu atención y consulta qué los originó.",
     "acknowledge": "Marcar revisada",
     "open": "Pendiente",
     "reviewed": "Revisada",
@@ -261,8 +262,17 @@
     "viewTelemetry": "Ver telemetría",
     "history": "Historial de lecturas",
     "readings": "lecturas",
-    "time": "Hora"
-    ,"simulator": "Simulador IoT móvil",
+    "time": "Hora",
+    "allowedRange": "Rango permitido",
+    "maximum": "Máximo configurado",
+    "minimum": "Mínimo configurado",
+    "risks": {
+      "TEMPERATURE_OUT_OF_RANGE": "Temperatura fuera del rango permitido",
+      "LOW_BATTERY": "Batería por debajo del mínimo",
+      "OVERSPEED": "Velocidad superior al máximo",
+      "HARSH_MOVEMENT": "Movimiento brusco detectado"
+    },
+    "simulator": "Simulador IoT móvil",
     "simulatorSubtitle": "Utiliza los sensores del celular y transmite mediciones al backend real.",
     "openSimulator": "Abrir simulador",
     "startSensors": "Activar sensores",
@@ -275,8 +285,8 @@
   },
   "cases": {
     "history": "Historial de atención",
-    "subtitle": "Asigna responsables y documenta atención de observaciones",
-    "create": "Crear caso",
+    "subtitle": "Atiende alertas paso a paso y conserva el historial de lo realizado.",
+    "create": "Crear incidencia",
     "title": "Motivo",
     "due": "Fecha límite",
     "open": "Abierto",
@@ -297,6 +307,35 @@
     "registerAction": "Registrar acción",
     "noActivities": "Todavía no hay actividades registradas.",
     "closedMessage": "La incidencia está cerrada y conserva todo su historial.",
+    "suggestedStep": "Siguiente paso sugerido",
+    "iotTitles": {
+      "temperature": "Revisar temperatura fuera del rango configurado",
+      "battery": "Revisar batería con voltaje bajo",
+      "speed": "Revisar evento de exceso de velocidad",
+      "movement": "Revisar movimiento brusco del vehículo"
+    },
+    "actionHelp": {
+      "ASSIGN": "Indica quién se encargará de atender esta incidencia.",
+      "CONTACT_DRIVER": "Registra el intento de comunicación con el conductor.",
+      "DRIVER_RESPONDED": "Guarda la explicación o confirmación del conductor.",
+      "DRIVER_NO_RESPONSE": "Deja constancia de que no fue posible comunicarse.",
+      "ESCALATE": "Deriva la atención a un supervisor u otro responsable.",
+      "REQUEST_ASSISTANCE": "Registra el apoyo técnico u operativo solicitado.",
+      "RECORD_SOLUTION": "Describe qué se hizo para corregir el problema.",
+      "RESOLVE": "Confirma que la condición crítica ya fue atendida.",
+      "CLOSE": "Finaliza la incidencia después de verificar la solución."
+    },
+    "actionPlaceholder": {
+      "ASSIGN": "Ejemplo: Se asignó la revisión al operador del turno.",
+      "CONTACT_DRIVER": "Ejemplo: Se llamó al conductor para confirmar el estado del vehículo.",
+      "DRIVER_RESPONDED": "Ejemplo: El conductor confirmó que detuvo el vehículo.",
+      "DRIVER_NO_RESPONSE": "Ejemplo: No respondió después de dos intentos de contacto.",
+      "ESCALATE": "Ejemplo: Se derivó el caso al supervisor de operaciones.",
+      "REQUEST_ASSISTANCE": "Ejemplo: Se solicitó asistencia mecánica en la ubicación del vehículo.",
+      "RECORD_SOLUTION": "Ejemplo: El técnico revisó el sistema y estabilizó la temperatura.",
+      "RESOLVE": "Ejemplo: El indicador volvió al rango permitido y fue verificado.",
+      "CLOSE": "Ejemplo: Se revisó la solución y se cerró la incidencia."
+    },
     "actions": {
       "CREATED": "Incidencia creada",
       "ASSIGN": "Asignar responsable",
