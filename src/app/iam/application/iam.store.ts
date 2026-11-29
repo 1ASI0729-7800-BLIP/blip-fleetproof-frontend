@@ -25,14 +25,16 @@ export class IamStore {
     this.busy.set(true);
     this.error.set(null);
     try {
-      const user = await this.api.signIn(data);
-      if (!user) {
+      const authentication = await this.api.signIn(data);
+      if (!authentication) {
+        this.clearPersistedUser();
         this.error.set("auth.invalidCredentials");
         return false;
       }
-      this.persist(user);
+      this.persist(authentication.user, authentication.accessToken);
       return true;
     } catch {
+      this.clearPersistedUser();
       this.error.set("common.loadError");
       return false;
     } finally {
@@ -49,7 +51,8 @@ export class IamStore {
     this.busy.set(true);
     this.error.set(null);
     try {
-      this.persist(await this.api.register(data));
+      const authentication = await this.api.register(data);
+      this.persist(authentication.user, authentication.accessToken);
       return true;
     } catch (error) {
       this.error.set(
@@ -89,12 +92,17 @@ export class IamStore {
   }
 
   signOut(): void {
-    sessionStorage.removeItem("fleetproof.user");
-    this.user.set(null);
+    this.clearPersistedUser();
     void this.router.navigateByUrl("/sign-in");
   }
 
-  private persist(user: User): void {
+  private clearPersistedUser(): void {
+    sessionStorage.removeItem("fleetproof.user");
+    sessionStorage.removeItem("fleetproof.accessToken");
+    this.user.set(null);
+  }
+
+  private persist(user: User, accessToken?: string): void {
     this.user.set(user);
     sessionStorage.setItem(
       "fleetproof.user",
@@ -106,6 +114,7 @@ export class IamStore {
         accountType: user.accountType,
       }),
     );
+    if (accessToken) sessionStorage.setItem("fleetproof.accessToken", accessToken);
   }
 
   private restore(): User | null {
