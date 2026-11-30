@@ -11,11 +11,10 @@ import { TelemetryApi, TelemetryReadingData } from "../../infrastructure/telemet
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="page-heading">
-      <div><h1>{{ "telemetry.simulator" | translate }}</h1><p>{{ "telemetry.simulatorSubtitle" | translate }}</p></div>
+      <div><h1>{{ "telemetry.simulator" | translate }}</h1></div>
       <a mat-stroked-button routerLink="/telemetry"><lucide-icon name="arrow-left" size="17" />{{ "telemetry.viewTelemetry" | translate }}</a>
     </div>
 
-    <div class="source-notice"><b>DEVICE_SENSOR:</b> GPS y movimiento del celular · <b>SIMULATED:</b> temperatura, batería vehicular y RPM.</div>
 
     <section class="sim-grid">
       <article class="section">
@@ -84,7 +83,7 @@ export class IotSimulatorView implements OnDestroy {
   constructor(){void this.vehicles.loadForUser().then(()=>{if(this.vehicles.items().length)this.vehicleId=this.vehicles.items()[0].id;});}
   async startSensors():Promise<void>{try{await this.sensors.start();this.message.set("Sensores activados.");}catch(error){this.message.set(error instanceof Error?error.message:"No se activaron los sensores.");}}
   normal():void{this.temperature=88;this.battery=12.4;this.rpm=1800;}
-  async send():Promise<void>{if(!this.vehicleId||!this.deviceId.trim()){this.message.set("Selecciona un vehículo e identifica el dispositivo.");return;}this.sending.set(true);try{await this.api.registerDevice({deviceId:this.deviceId,vehicleId:this.vehicleId,name:"FleetProof mobile simulator",active:true,minimumTemperatureCelsius:this.minimumTemperature,maximumTemperatureCelsius:this.maximumTemperature,maximumSpeedKph:this.maximumSpeed,minimumBatteryVoltage:this.minimumBattery});const s=this.sensors.snapshot();const result=await this.api.send({deviceId:this.deviceId,vehicleId:this.vehicleId,recordedAt:new Date().toISOString(),latitude:s.latitude,longitude:s.longitude,locationAccuracyMeters:s.accuracyMeters,gpsSpeedKph:s.speedKph,headingDegrees:s.headingDegrees,sessionDistanceKm:s.distanceKm,accelerationMagnitude:s.accelerationMagnitude,harshMovementDetected:s.harshMovementDetected,engineTemperatureCelsius:this.temperature,vehicleBatteryVoltage:this.battery,engineRpm:this.rpm,locationSource:"DEVICE_SENSOR",motionSource:"DEVICE_SENSOR",engineDataSource:"SIMULATED"});this.last.set(result);this.message.set(result.critical?"Anomalía procesada: se generó alerta e incidencia.":"Lectura normal registrada en FleetProof.");}catch{this.message.set("No se pudo transmitir. Verifica el backend y la asociación del dispositivo.");}finally{this.sending.set(false);}}
+  async send():Promise<void>{if(!this.vehicleId||!this.deviceId.trim()){this.message.set("Selecciona un vehículo e identifica el dispositivo.");return;}this.sending.set(true);try{await this.api.registerDevice({deviceId:this.deviceId,vehicleId:this.vehicleId,name:"FleetProof mobile device",active:true,minimumTemperatureCelsius:this.minimumTemperature,maximumTemperatureCelsius:this.maximumTemperature,maximumSpeedKph:this.maximumSpeed,minimumBatteryVoltage:this.minimumBattery});const s=this.sensors.snapshot();const result=await this.api.send({deviceId:this.deviceId,vehicleId:this.vehicleId,recordedAt:new Date().toISOString(),latitude:s.latitude,longitude:s.longitude,locationAccuracyMeters:s.accuracyMeters,gpsSpeedKph:s.speedKph,headingDegrees:s.headingDegrees,sessionDistanceKm:s.distanceKm,accelerationMagnitude:s.accelerationMagnitude,harshMovementDetected:s.harshMovementDetected,engineTemperatureCelsius:this.temperature,vehicleBatteryVoltage:this.battery,engineRpm:this.rpm,locationSource:"DEVICE_SENSOR",motionSource:"DEVICE_SENSOR",engineDataSource:"SIMULATED"});this.last.set(result);this.message.set(result.critical?"Anomalía procesada: se generó alerta e incidencia.":"Lectura normal registrada en FleetProof.");}catch{this.message.set("No se pudo transmitir. Revisa tu conexión y la asociación del dispositivo.");}finally{this.sending.set(false);}}
   startAutomatic():void{this.stopAutomatic();this.automatic.set(true);void this.send();this.timer=setInterval(()=>void this.send(),5_000);}
   stopAutomatic():void{if(this.timer)clearInterval(this.timer);this.timer=null;this.automatic.set(false);}
   stop():void{this.stopAutomatic();this.sensors.stop();}

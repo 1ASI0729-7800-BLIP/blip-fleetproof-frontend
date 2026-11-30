@@ -55,8 +55,8 @@ export interface CaseDialogData {
         >
         <mat-form-field appearance="outline"
           ><mat-label>{{ "cases.due" | translate }}</mat-label
-          ><input matInput type="date" formControlName="dueDate"
-        /></mat-form-field>
+          ><input matInput type="date" formControlName="dueDate" />
+          <mat-error>{{ "common.required" | translate }}</mat-error></mat-form-field>
         <mat-form-field appearance="outline" class="full"
           ><mat-label>{{ "common.status" | translate }}</mat-label
           ><mat-select formControlName="status">
@@ -114,7 +114,7 @@ export class CaseDialog extends BaseForm {
       this.data.item?.responsible || "",
       [Validators.required, Validators.pattern(/\S/)],
     ],
-    dueDate: [this.data.item?.dueDate || ""],
+    dueDate: [this.data.item?.dueDate || "", Validators.required],
     status: [this.data.item?.status || "open"],
     evidence: [this.data.item?.evidence || ""],
     notes: [this.data.item?.notes || ""],

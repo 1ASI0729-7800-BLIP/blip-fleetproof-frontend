@@ -20,7 +20,6 @@ import { TelemetryApi, TelemetryReadingData } from "../../infrastructure/telemet
     <div class="page-heading">
       <div>
         <h1>{{ "telemetry.title" | translate }}</h1>
-        <p>{{ "telemetry.subtitle" | translate }}</p>
       </div>
       <div class="live-state" [class.online]="autoRefresh()">
         <span></span>{{ (autoRefresh() ? "telemetry.live" : "telemetry.paused") | translate }}
@@ -72,9 +71,9 @@ import { TelemetryApi, TelemetryReadingData } from "../../infrastructure/telemet
 
         <div class="metric-grid">
           <div><lucide-icon name="gauge" /><span>{{ "telemetry.speed" | translate }}</span><strong>{{ latest()!.gpsSpeedKph }}</strong><small>km/h · max {{ latest()!.maximumSpeedThreshold }}</small></div>
-          <div><lucide-icon name="thermometer" /><span>{{ "telemetry.temperature" | translate }}</span><strong>{{ latest()!.engineTemperatureCelsius }}</strong><small>°C · {{ latest()!.minimumTemperatureThreshold }}–{{ latest()!.maximumTemperatureThreshold }} · SIMULATED</small></div>
-          <div><lucide-icon name="battery" /><span>{{ "telemetry.battery" | translate }}</span><strong>{{ latest()!.vehicleBatteryVoltage }}</strong><small>V · min {{ latest()!.minimumBatteryThreshold }} · SIMULATED</small></div>
-          <div><lucide-icon name="activity" /><span>RPM</span><strong>{{ latest()!.engineRpm }}</strong><small>SIMULATED</small></div>
+          <div><lucide-icon name="thermometer" /><span>{{ "telemetry.temperature" | translate }}</span><strong>{{ latest()!.engineTemperatureCelsius }}</strong><small>°C · {{ latest()!.minimumTemperatureThreshold }}–{{ latest()!.maximumTemperatureThreshold }}</small></div>
+          <div><lucide-icon name="battery" /><span>{{ "telemetry.battery" | translate }}</span><strong>{{ latest()!.vehicleBatteryVoltage }}</strong><small>V · min {{ latest()!.minimumBatteryThreshold }}</small></div>
+          <div><lucide-icon name="activity" /><span>RPM</span><strong>{{ latest()!.engineRpm }}</strong></div>
           <div><lucide-icon name="route" /><span>{{ "telemetry.distance" | translate }}</span><strong>{{ latest()!.sessionDistanceKm }}</strong><small>km</small></div>
           <div><lucide-icon name="move-3d" /><span>{{ "telemetry.acceleration" | translate }}</span><strong>{{ latest()!.accelerationMagnitude }}</strong><small>m/s²</small></div>
         </div>
@@ -148,7 +147,7 @@ import { TelemetryApi, TelemetryReadingData } from "../../infrastructure/telemet
     .risks,.context-actions { display:flex; flex-wrap:wrap; gap:.6rem; }.risks span { border-radius:999px; background:#fbeaec; color:#a02d35; padding:.45rem .7rem; font-size:.75rem; font-weight:800; }.context-actions { border-top:1px solid #e0e9ee; margin-top:1rem; padding-top:1rem; }
     .section-heading span { color:#52677b; }.critical-row { background:#fff7f7; }
     @media(max-width:1000px){.metric-grid{grid-template-columns:repeat(3,1fr)}}
-    @media(max-width:700px){.process-flow{grid-template-columns:1fr}.process-flow>lucide-icon{transform:rotate(90deg);justify-self:center}.metric-grid{grid-template-columns:repeat(2,1fr)}.latest-heading{flex-direction:column}}
+    @media(max-width:1000px){.process-flow{grid-template-columns:1fr}.process-flow>lucide-icon{transform:rotate(90deg);justify-self:center}.metric-grid{grid-template-columns:repeat(2,1fr)}.latest-heading{flex-direction:column}}
   `],
 })
 export class TelemetryView implements OnDestroy {
@@ -179,7 +178,7 @@ export class TelemetryView implements OnDestroy {
       const allowed = new Set(this.vehicles.items().map((vehicle) => vehicle.id));
       this.readings.set(data.filter((reading) => allowed.has(reading.vehicleId)));
     } catch {
-      this.error.set("No se pudo obtener la telemetría del backend.");
+      this.error.set("No se pudieron cargar las lecturas. Intenta nuevamente.");
     } finally {
       this.loading.set(false);
     }
