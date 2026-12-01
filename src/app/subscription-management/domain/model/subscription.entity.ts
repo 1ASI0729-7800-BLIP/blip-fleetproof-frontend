@@ -8,6 +8,7 @@ export class Subscription implements BaseEntity {
     readonly vehicleLimit: number,
     readonly status: string,
     readonly amount?: number,
+    readonly vehicleId?: number,
   ) {}
 
   get active(): boolean {

@@ -1,3 +1,4 @@
+import { SubscriptionStore } from "../../subscription-management/application/subscription.store";
 import { TestBed } from "@angular/core/testing";
 import { signal } from "@angular/core";
 import { IamStore } from "../../iam/application/iam.store";
@@ -18,6 +19,7 @@ describe("MonitoringStore first cycle", () => {
     reports = { loadForUser: jasmine.createSpy().and.resolveTo(), error: signal<string | null>(null), latest: jasmine.createSpy().and.returnValue(undefined), generate: jasmine.createSpy() };
     alerts = { save: jasmine.createSpy().and.resolveTo({ id: 1 }) };
     TestBed.configureTestingModule({providers: [MonitoringStore,
+      { provide: SubscriptionStore, useValue: { loadForUser: async () => undefined, error: () => null, forVehicle: () => ({ active: true }) } },
       { provide: IamStore, useValue: { user: () => ({ id: 1 }) } },
       { provide: ReportStore, useValue: reports },
       { provide: AlertStore, useValue: alerts },
