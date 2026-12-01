@@ -12,8 +12,12 @@ export const individualPlans: readonly MonitoringPlan[] = [
   { frequency: "annual", amount: 190, vehicleLimit: 1 },
 ];
 
-export const fleetPlans: readonly MonitoringPlan[] = [
-  { frequency: "weekly", amount: 49, vehicleLimit: 10 },
-  { frequency: "monthly", amount: 149, vehicleLimit: 15 },
-  { frequency: "annual", amount: 1390, vehicleLimit: 15 },
-];
+export const BUSINESS_MINIMUM = 5;
+export const BUSINESS_DISCOUNT = 0.20;
+
+export function monitoringPlans(company: boolean, registeredVehicles: number): readonly MonitoringPlan[] {
+  const multiplier = company && registeredVehicles >= BUSINESS_MINIMUM ? 1 - BUSINESS_DISCOUNT : 1;
+  return individualPlans.map(plan => ({ ...plan, amount: Math.round(plan.amount * multiplier * 100) / 100 }));
+}
+
+export const fleetPlans = monitoringPlans(true, BUSINESS_MINIMUM);

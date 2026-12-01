@@ -200,7 +200,12 @@
     "notOfficial": "Reporte informativo. No constituye certificación oficial.",
     "emptyPlate": "No hay información disponible para esta placa. El reporte será parcial.",
     "evidenceLabel": "Referencia de evidencia conservada por el backend",
-    "partialComparison": "La cobertura difiere o está incompleta. No se puede concluir ausencia o resolución de antecedentes."
+    "partialComparison": "La cobertura difiere o está incompleta. No se puede concluir ausencia o resolución de antecedentes.",
+    "pdfTitle": "Reporte vehicular",
+    "pdfSummary": "Resumen de la consulta",
+    "pdfScope": "Alcance del reporte",
+    "pdfSnapshot": "La información corresponde a la fecha de consulta. Las fuentes no disponibles no permiten concluir ausencia de antecedentes.",
+    "pdfNoReference": "Sin referencia de evidencia registrada."
   },
   "monitoring": {
     "viewVehicles": "Ir a Mis vehículos",
@@ -217,7 +222,8 @@
     "never": "Sin ejecutar",
     "cycleComplete": "Ciclo completado. Revisa reportes y alertas.",
     "selectVehicle": "Seleccionar vehículo",
-    "already": "Este vehículo ya tiene un registro de monitoreo."
+    "already": "Este vehículo ya tiene un registro de monitoreo.",
+    "subscriptionRequired": "Activa un plan para esta placa en Suscripción antes de iniciar o reanudar su monitoreo."
   },
   "alerts": {
     "subtitle": "Revisa los eventos que necesitan tu atención y consulta qué los originó.",
@@ -383,6 +389,29 @@
       "monthly": "cada mes",
       "annual": "cada año"
     },
-    "initialPlan": "Plan inicial"
+    "initialPlan": "Plan inicial",
+    "perPlateSubtitle": "Cada placa tiene su propio plan. Agrega varios vehículos y elige una frecuencia para cada uno.",
+    "businessDiscount": "Tarifa empresarial: 20 % de descuento por placa",
+    "discountApplied": "Descuento disponible: tienes {{registered}} vehículos registrados (mínimo {{minimum}}). Se aplica al confirmar cada plan.",
+    "discountMinimum": "Registra al menos {{minimum}} vehículos para acceder al descuento. Actualmente tienes {{registered}}; mientras tanto se aplica la tarifa individual.",
+    "platePlans": "Planes por placa",
+    "reportFrequency": "Frecuencia del reporte",
+    "amountPerPlate": "Importe por período",
+    "changePlatePlan": "Cambiar plan",
+    "noPlatePlans": "Todavía no has asociado un plan a una placa.",
+    "assignLegacy": "Tu plan anterior no tiene placa asignada. Selecciona el vehículo y confirma el plan para asociarlo.",
+    "openMonitoring": "Gestionar monitoreos",
+    "choosePlatePlan": "Elige la placa y su plan",
+    "frequencyHelp": "El precio es por placa y por período. Las consultas manuales siguen disponibles; los reportes periódicos siguen la frecuencia elegida.",
+    "registerFirst": "Registra un vehículo antes de contratar su monitoreo.",
+    "perPlate": "placa",
+    "delivery": {
+      "weekly": "Un reporte cada semana.",
+      "monthly": "Un reporte cada mes.",
+      "annual": "Un reporte cada año."
+    },
+    "currentPlan": "Plan actual",
+    "plateActivated": "Plan activado para la placa seleccionada. Ya puedes iniciar su monitoreo.",
+    "checkoutError": "No se pudo confirmar el plan. Recarga para actualizar la tarifa y vuelve a intentarlo."
   }
 }

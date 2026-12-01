@@ -200,7 +200,12 @@
     "notOfficial": "Informational report. Not an official certification.",
     "emptyPlate": "No information is available for this plate. The report will be partial.",
     "evidenceLabel": "Evidence reference retained by the backend",
-    "partialComparison": "Coverage differs or is incomplete. Absence or resolution of records cannot be concluded."
+    "partialComparison": "Coverage differs or is incomplete. Absence or resolution of records cannot be concluded.",
+    "pdfTitle": "Vehicle report",
+    "pdfSummary": "Query summary",
+    "pdfScope": "Report scope",
+    "pdfSnapshot": "Information reflects the query date. Unavailable sources do not establish the absence of records.",
+    "pdfNoReference": "No evidence reference recorded."
   },
   "monitoring": {
     "viewVehicles": "Go to My vehicles",
@@ -217,7 +222,8 @@
     "never": "Not run",
     "cycleComplete": "Cycle completed. Check reports and alerts.",
     "selectVehicle": "Select vehicle",
-    "already": "This vehicle already has a monitoring record."
+    "already": "This vehicle already has a monitoring record.",
+    "subscriptionRequired": "Activate a plan for this plate in Subscription before starting or resuming monitoring."
   },
   "alerts": {
     "subtitle": "Review events that need your attention and see what triggered them.",
@@ -383,6 +389,29 @@
       "monthly": "every month",
       "annual": "every year"
     },
-    "initialPlan": "Initial plan"
+    "initialPlan": "Initial plan",
+    "perPlateSubtitle": "Each plate has its own plan. Add multiple vehicles and choose a frequency for each one.",
+    "businessDiscount": "Business rate: 20% discount per plate",
+    "discountApplied": "Discount available: {{registered}} registered vehicles (minimum {{minimum}}). Applied when confirming each plan.",
+    "discountMinimum": "Register at least {{minimum}} vehicles to qualify. You currently have {{registered}}; individual rates apply until then.",
+    "platePlans": "Plans by plate",
+    "reportFrequency": "Report frequency",
+    "amountPerPlate": "Amount per period",
+    "changePlatePlan": "Change plan",
+    "noPlatePlans": "No plate has a plan yet.",
+    "assignLegacy": "Your previous plan has no assigned plate. Select a vehicle and confirm its plan to link it.",
+    "openMonitoring": "Manage monitoring",
+    "choosePlatePlan": "Choose a plate and its plan",
+    "frequencyHelp": "Prices are per plate and per period. Manual queries remain available; periodic reports follow the chosen frequency.",
+    "registerFirst": "Register a vehicle before purchasing its monitoring plan.",
+    "perPlate": "plate",
+    "delivery": {
+      "weekly": "One report every week.",
+      "monthly": "One report every month.",
+      "annual": "One report every year."
+    },
+    "currentPlan": "Current plan",
+    "plateActivated": "Plan activated for the selected plate. You can now start its monitoring.",
+    "checkoutError": "Unable to confirm the plan. Reload to refresh the price and try again."
   }
 }

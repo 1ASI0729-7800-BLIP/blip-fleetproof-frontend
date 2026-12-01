@@ -23,6 +23,7 @@ import { Monitoring } from "../../domain/model/monitoring.entity";
         <a mat-button routerLink="/vehicles">{{ "monitoring.viewVehicles" | translate }}</a>
       </div>
     }
+    <p><a mat-button routerLink="/subscription">{{ "subscription.choosePlatePlan" | translate }}</a></p>
     <form class="inline-form" (ngSubmit)="activate()">
       <mat-form-field appearance="outline"
         ><mat-label>{{ "monitoring.selectVehicle" | translate }}</mat-label

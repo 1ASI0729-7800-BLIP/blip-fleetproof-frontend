@@ -12,6 +12,7 @@ export interface SubscriptionData extends BaseResource {
   vehicleLimit: number;
   status: string;
   amount?: number;
+  vehicleId?: number;
 }
 
 export interface SubscriptionsResponse extends BaseResponse {
@@ -20,7 +21,7 @@ export interface SubscriptionsResponse extends BaseResponse {
 
 class SubscriptionAssembler implements BaseAssembler<Subscription, SubscriptionData, SubscriptionsResponse> {
   toEntityFromResource(data: SubscriptionData): Subscription {
-    return new Subscription(data.id, data.userId, data.plan, data.vehicleLimit, data.status, data.amount);
+    return new Subscription(data.id, data.userId, data.plan, data.vehicleLimit, data.status, data.amount, data.vehicleId);
   }
 
   toResourceFromEntity(subscription: Subscription): SubscriptionData {
@@ -31,6 +32,7 @@ class SubscriptionAssembler implements BaseAssembler<Subscription, SubscriptionD
       vehicleLimit: subscription.vehicleLimit,
       status: subscription.status,
       amount: subscription.amount,
+      vehicleId: subscription.vehicleId,
     };
   }
 
