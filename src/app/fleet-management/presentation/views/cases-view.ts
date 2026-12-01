@@ -15,6 +15,7 @@ import { CaseStore } from "../../application/fleet.store";
 import { ResolutionCase } from "../../domain/model/fleet.entity";
 import { CaseDialog } from "../components/case-dialog";
 import { CaseWorkflowDialog } from "../components/case-workflow-dialog";
+import { formatCaseNotes } from "../case-text";
 @Component({
   imports: [...UI_IMPORTS, FormsModule, RouterLink, StateMessage],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -129,13 +130,7 @@ export class CasesView {
     return value;
   }
   caseNote(value: string): string {
-    if (document.documentElement.lang === "en") return value;
-    return value
-      .replace("Generated automatically from telemetry:", "Generado automáticamente por telemetría:")
-      .replaceAll("TEMPERATURE_OUT_OF_RANGE", "temperatura fuera del rango")
-      .replaceAll("LOW_BATTERY", "batería baja")
-      .replaceAll("OVERSPEED", "exceso de velocidad")
-      .replaceAll("HARSH_MOVEMENT", "movimiento brusco");
+    return formatCaseNotes(value);
   }
   open(item?: ResolutionCase): void {
     this.dialog.open(CaseDialog, {

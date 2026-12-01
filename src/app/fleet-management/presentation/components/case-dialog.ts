@@ -11,6 +11,7 @@ import { IamStore } from "../../../iam/application/iam.store";
 import { VehicleStore } from "../../../vehicle-information/application/vehicle.store";
 import { CaseStore } from "../../application/fleet.store";
 import { ResolutionCase } from "../../domain/model/fleet.entity";
+import { formatCaseNotes, formatCaseTitle } from "../case-text";
 export interface CaseDialogData {
   item?: ResolutionCase;
   vehicleId?: number;
@@ -107,7 +108,7 @@ export class CaseDialog extends BaseForm {
       [Validators.required, Validators.min(1)],
     ],
     title: [
-      this.data.item?.title || "",
+      formatCaseTitle(this.data.item?.title || ""),
       [Validators.required, Validators.pattern(/\S/)],
     ],
     responsible: [
@@ -117,7 +118,7 @@ export class CaseDialog extends BaseForm {
     dueDate: [this.data.item?.dueDate || "", Validators.required],
     status: [this.data.item?.status || "open"],
     evidence: [this.data.item?.evidence || ""],
-    notes: [this.data.item?.notes || ""],
+    notes: [formatCaseNotes(this.data.item?.notes || "")],
   });
   constructor() {
     super();
